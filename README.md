@@ -9,9 +9,7 @@ VivienneOS is a stable, portable Linux distribution based on Debian Live. You ca
 - About 25 GB of free disk space
 - `sudo`
 
-The build requires loop devices. If you're using a container, it must be
-rootful and privileged, with access to `/dev/loop-control` and, for USB
-output, the target device. Otherwise, run the build on the host.
+The build requires loop devices. If you're using a container, it must be rootful and privileged, with access to `/dev/loop-control` and, for USB output, the target device. Otherwise, run the build on the host.
 
 ## Quick start
 
@@ -27,23 +25,15 @@ To write directly to a USB stick, replace `/dev/sdX` with your device:
 curl -fsSL https://raw.githubusercontent.com/seanpmaxwell/VivienneOS/main/Agent/install.sh | bash -s -- --format usb --device /dev/sdX
 ```
 
-**This erases the target disk.** The agent shows its size, model and serial
-number. You must type the device name to confirm before the build starts.
-See [USB safety checks](#usb-safety-checks).
+- **This erases the target disk.** The agent shows its size, model and serial number. You must type the device name to confirm before the build starts. See [USB safety checks](#usb-safety-checks).
 
-Everything after `--` goes to the agent. See
-[Options and settings](#options-and-settings).
+- Everything after `--` goes to the agent. See [Options and settings](#options-and-settings).
 
-The script downloads the repository over HTTPS into a hidden temporary
-directory, installs dependencies with `npm ci` and runs the agent. It uses
-`sudo` for builds. `--check-config`, `--print-config` and `--help` don't
-require root.
+- The script downloads the repository over HTTPS into a hidden temporary directory, installs dependencies with `npm ci` and runs the agent. It uses `sudo` for builds. `--check-config`, `--print-config` and `--help` don't require root.
 
-The script reads your answers from the terminal and removes the temporary
-directory when it finishes, fails or receives Ctrl+C.
+- The script reads your answers from the terminal and removes the temporary directory when it finishes, fails or receives Ctrl+C.
 
-The build directory defaults to `./work`. Keep it to reuse the downloaded
-Debian ISO on your next build.
+- The build directory defaults to `./work`. Keep it to reuse the downloaded Debian ISO on your next build.
 
 ### Alternative commands
 
@@ -66,17 +56,13 @@ These shortcuts also work:
 | `img` | `vivienneos.img` | A disk image with the same layout as `usb`. Its size comes from `partitions.image_size`. Write it with `dd` or boot it in a VM. |
 | `zip` | `vivienneos.zip` | The same `vivienneos/` directory as `tar`, stored in an uncompressed ZIP64 archive. The installer writes it directly. |
 
-The ISO uses `xorriso` and `mtools`. Like the USB output, it uses Debian's
-signed shim and GRUB. Secure Boot has been tested in a VM with the ISO
-attached as both a CD and a disk. The ISO has no persistence partition.
+The ISO uses `xorriso` and `mtools`. Like the USB output, it uses Debian's signed shim and GRUB. Secure Boot has been tested in a VM with the ISO attached as both a CD and a disk. The ISO has no persistence partition.
 
-Output files are never overwritten. The installer writes to `FILE.part`
-and renames it when complete.
+Output files are never overwritten. The installer writes to `FILE.part` and renames it when complete.
 
 ### USB safety checks
 
-You must specify the target with `--device`. The agent never guesses which
-disk to erase.
+You must specify the target with `--device`. The agent never guesses which disk to erase.
 
 The target must:
 
@@ -87,9 +73,7 @@ The target must:
 
 `--allow-any-disk` allows disks other than USB or SD devices.
 
-You must type the device name to confirm before the build starts. The
-installer checks the disk again immediately before erasing it and reads
-back every file after writing.
+You must type the device name to confirm before the build starts. The installer checks the disk again immediately before erasing it and reads back every file after writing.
 
 ## Options and settings
 
@@ -112,21 +96,16 @@ back every file after writing.
 
 ### Configuration
 
-[`Agent/vivienneos.json`](Agent/vivienneos.json) contains the defaults.
-Use `--config` to supply your own JSON file. You only need to include the
-settings you want to change.
+[`Agent/vivienneos.json`](Agent/vivienneos.json) contains the defaults. Use `--config` to supply your own JSON file. You only need to include the settings you want to change.
 
 - Objects merge. Lists replace existing lists.
 - Keys starting with `_` are comments.
 - Paths are relative to the file that defines them.
 - Command-line options override the configuration file.
 
-Use `--print-config > my.json` to save the defaults with paths adjusted
-for your current directory. Use `--config my.json --check-config` to
-validate your settings and preview the boot menu.
+Use `--print-config > my.json` to save the defaults with paths adjusted for your current directory. Use `--config my.json --check-config` to validate your settings and preview the boot menu.
 
-See [`Agent/examples/`](Agent/examples) for a configuration file, an
-overlay directory and a post-install script.
+See [`Agent/examples/`](Agent/examples) for a configuration file, an overlay directory and a post-install script.
 
 The `output` section controls where the build goes:
 
@@ -140,9 +119,7 @@ The `output` section controls where the build goes:
 }
 ```
 
-When `path` is `null`, the output file defaults to `vivienneos.<format>`
-in the current directory. `device` specifies the disk to erase for `usb`
-output only.
+When `path` is `null`, the output file defaults to `vivienneos.<format>` in the current directory. `device` specifies the disk to erase for `usb` output only.
 
 ## Building from a clone
 
@@ -160,18 +137,14 @@ Run the agent from the repository root. For example, to build an ISO:
 sudo "\$(command -v node)" Agent/src/cli.ts --format iso
 ```
 
-**Keep `Agent/`, `Builder/` and `Installer/` side by side with their
-original names.** The packages use local dependencies:
+**Keep `Agent/`, `Builder/` and `Installer/` side by side with their original names.** The packages use local dependencies:
 
 - Agent: `file:../Builder` and `file:../Installer`
 - Installer: `file:../Builder`
 
 The default settings also reference `../Builder/assets`.
 
-Node.js doesn't run TypeScript directly inside `node_modules`. The local
-`file:` links let Node.js run the source files in their original
-directories. Replacing them with ordinary npm or GitHub dependencies
-won't work.
+Node.js doesn't run TypeScript directly inside `node_modules`. The local `file:` links let Node.js run the source files in their original directories. Replacing them with ordinary npm or GitHub dependencies won't work.
 
 ### Build once, write multiple outputs
 
@@ -202,13 +175,9 @@ node Installer/src/cli.ts --build work/build --format iso --output vivienneos.is
 
 ### Architecture
 
-All three packages run directly as TypeScript on Node.js 24 or newer.
-There's no compilation step. `execa` is the only external runtime
-dependency.
+All three packages run directly as TypeScript on Node.js 24 or newer. There's no compilation step. `execa` is the only external runtime dependency.
 
-The agent combines the default settings, your configuration and
-command-line options. It creates and validates the output target, calls
-`build(config)` and passes the resulting `BuildResult` to the installer.
+The agent combines the default settings, your configuration and command-line options. It creates and validates the output target, calls `build(config)` and passes the resulting `BuildResult` to the installer.
 
 ```text
 Agent
@@ -217,25 +186,19 @@ Agent
     └── Builder
 ```
 
-Packages import each other by name through their `package.json` `exports`,
-never by relative path:
+Packages import each other by name through their `package.json` `exports`, never by relative path:
 
 - `@vivienneos/builder`
 - `@vivienneos/builder/system`
 - `@vivienneos/installer`
 
-The installer uses the builder's `BuildResult` contract and shared system
-helpers, but never its build steps. The helpers run commands, manage
-mounts and share a cleanup list that Ctrl+C unwinds. They also provide
-the chroot used to format ext4 partitions with the new system's tools.
+The installer uses the builder's `BuildResult` contract and shared system helpers, but never its build steps. The helpers run commands, manage mounts and share a cleanup list that Ctrl+C unwinds. They also provide the chroot used to format ext4 partitions with the new system's tools.
 
 Each package's `test/imports.test.ts` enforces these import rules.
 
 ### Build result
 
-`build()` writes the build to `WORKDIR/build/`. The manifest describes
-its contents. See `BuildManifest` in
-[`Builder/src/build-result.ts`](Builder/src/build-result.ts).
+`build()` writes the build to `WORKDIR/build/`. The manifest describes its contents. See `BuildManifest` in [`Builder/src/build-result.ts` (Builder/src/build-result.ts).
 
 With the default work directory, the layout is:
 
@@ -252,22 +215,15 @@ work/build/
 work/rootfs/                 Unpacked system
 ```
 
-The manifest records the schema, version, Debian suite and ISO, build
-date, kernel, configuration hash and relative paths. Its `rootfs` entry
-points to the unpacked system, whose tools format ext4 partitions for
-`usb` and `img`.
+The manifest records the schema, version, Debian suite and ISO, build date, kernel, configuration hash and relative paths. Its `rootfs` entry points to the unpacked system, whose tools format ext4 partitions for `usb` and `img`.
 
-The boot menu needs the UUID of the filesystem containing `live/`.
-The builder leaves `${LIVE_UUID}` in `grub.cfg` so the output target can
-fill it in.
+The boot menu needs the UUID of the filesystem containing `live/`. The builder leaves `${LIVE_UUID}` in `grub.cfg` so the output target can fill it in.
 
-After a successful run, the agent removes everything in the work
-directory except the Debian ISO.
+After a successful run, the agent removes everything in the work directory except the Debian ISO.
 
 ### Tests
 
-From the repository root, run type checks and tests across all three
-packages:
+From the repository root, run type checks and tests across all three packages:
 
 ```bash
 npm run typecheck
@@ -282,6 +238,4 @@ cd Builder && npm test
 
 Tests use `node --test`. They don't require root or a real build.
 
-They cover configuration merging and validation, command-line parsing,
-`tar` and `zip` output using a mock build, `iso`, `usb` and `img`
-validation, and package import boundaries.
+They cover configuration merging and validation, command-line parsing, `tar` and `zip` output using a mock build, `iso`, `usb` and `img` validation, and package import boundaries.
