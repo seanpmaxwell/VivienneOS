@@ -63,7 +63,8 @@ For the full list, see [What's different from Debian Live](ViviennOS-vs-Debian-L
 
 VivienneOS is a good fit if you want a daily driver you can carry between
 PCs, reset without reinstalling and boot in read-only mode when needed.
-The trade-off is that you'll need to manage persistence space and rebuild
-the stick occasionally. If you prefer unrestricted system upgrades or
+
+The main trade-offs are persistence storage overhead and a separate
+kernel update process. If you prefer a conventional update process or
 straightforward full disk encryption, a standard installation may suit
 you better.
