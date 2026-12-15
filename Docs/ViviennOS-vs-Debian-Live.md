@@ -78,9 +78,7 @@ for mDNS so you can discover local printers and casting devices.
 
 ## Updates
 
-Debian Live ships with the package versions available when the ISO was
-built. VivienneOS installs available updates during the build and enables
-Debian's `contrib` and `non-free` repository components.
+A standard installation handles package and kernel upgrades normally through `apt`. With persistence, updated files accumulate in the overlay and take up additional space. VivienneOS holds the kernel back from routine upgrades, so you update it separately with `sudo kernel-update`.
 
 ### Manual updates
 
