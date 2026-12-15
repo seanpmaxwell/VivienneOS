@@ -11,7 +11,7 @@ VivienneOS is a stable, portable Linux distribution based on Debian Live. You ca
 
 The build requires loop devices. If you're using a container, it must be rootful and privileged, with access to `/dev/loop-control` and, for USB output, the target device. Otherwise, run the build on the host.
 
-## Quick start
+## Install via `curl`
 
 Build `vivienneos.tar` in the current directory:
 
