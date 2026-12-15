@@ -4,7 +4,7 @@
 
 - [Statement of Purpose](#statement-of-purpose)
 - [Installer](Installer.md)
-- [VivienneOS vs Debian-Live](ViviennOS-vs-Debian-Live.md)
+- [VivienneOS vs Debian Live](ViviennOS-vs-Debian-Live.md)
 - [Troubleshooting](troubleshooting/)
   - [Fingerprint Reader](troubleshooting/fingerprint-reader-fix/readme.md)
 
@@ -12,31 +12,58 @@
 
 ### Why VivienneOS
 
-I love the stability and snappiness of Debian Live, but plain Debian Live is a throwaway demo session. VivienneOS turns the same stick into a personal computer you can carry, update safely, and use as your daily.
+I built VivienneOS around Debian and GNOME because of how stable that
+combination was on my Dell XPS with an NVIDIA graphics card. I wanted
+something practical enough to use as my daily driver, with a read-only
+boot option for when operational security matters.
 
-- **It keeps your stuff.** Files, settings and apps survive a reboot. A Private session mode forgets anything new at shutdown.
-- **It's safe to own.** You get separate user and admin accounts with passwords. The disk-erasing installer is removed, and a firewall is on by default.
-- **Updates can't brick it.** The kernel is held, the boot image is checked after every update, and a backup boot image is kept.
-- **It boots well on real PCs.** Secure Boot works, the menu is readable on 4K screens, and there's an option to turn off the discrete GPU on laptops.
-- **It's friendlier.** The desktop feels closer to Windows, with Flathub apps preinstalled, Ptyxis as the terminal, and the Vivi branding.
+Here's what I changed from Debian Live:
 
-The full list of changes is in [What's different from Debian Live](ViviennOS-vs-Debian-Live.md).
+- **Persistence and Private mode.** Your files, settings and apps survive
+  reboots. In Private mode, changes made during the session are discarded
+  at shutdown.
+- **Security defaults.** You get separate, password-protected user and
+  admin accounts. The firewall is enabled by default, and the installer
+  that can erase disks is removed from the live system.
+- **Update safeguards.** The kernel is held back from routine upgrades.
+  The boot image is checked after every update, and a backup is kept.
+- **Hardware support.** Secure Boot works, the boot menu is readable on
+  4K screens, and you can disable the discrete GPU on laptops.
+- **Desktop changes.** The desktop has a more Windows-like layout, with
+  preinstalled Flathub apps, Ptyxis as the terminal and Vivi branding.
 
-### Why is VivienneOS using debian-live?
+For the full list, see [What's different from Debian Live](ViviennOS-vs-Debian-Live.md).
 
-#### Live with persistence has a few real advantages:
+### Why Debian Live?
 
-- The system can't break. The base OS sits in a read-only image, so a bad update or a yanked stick (like yours) can only damage your saved changes, never the OS itself. 
-- Easy reset. Wipe the persistence partition and you're back to a clean system, with no reinstall. 
-- Boots on almost any PC. It's built to detect hardware at every boot. A normal install is set up for the machine it was installed on and can get confused on others. 
-- Less wear on the stick. The compressed image is mostly read, and reads are cheap for flash.
+#### Advantages of a live system with persistence
 
-#### A standard install to the stick wins on:
+- **Read-only base system.** Updates and other changes are written to a
+  separate persistence partition rather than the base OS image. A bad
+  update can still break your working environment, but it doesn't modify
+  the original image.
+- **Easy reset.** Wipe the persistence partition to return to a clean
+  system without reinstalling.
+- **Portability.** Debian Live detects hardware at each boot, making it
+  easier to use the same stick across different PCs.
+- **Less wear on the stick.** Keeping the base system in a compressed,
+  read-only image can reduce writes to flash storage.
 
-- Updates. apt upgrades work normally. With persistence, upgrades pile up in the overlay. That wastes space, and kernel updates don't really take effect until you rebuild the stick.
-- Speed and space. There's no overlay layer, and you aren't limited by the size of the persistence partition.
-Full disk encryption is simple to set up.
+#### Advantages of a standard installation on a USB stick
+
+- **Updates.** You can upgrade the system normally with `apt`, including
+  the kernel. With persistence, updated files accumulate in the overlay
+  and take up additional space. VivienneOS holds the kernel back, so you
+  need to rebuild the stick to move to a newer kernel.
+- **Speed and storage.** There's no overlay overhead, and your available
+  space isn't limited by the size of the persistence partition.
+- **Full disk encryption.** It's straightforward to set up.
 
 #### Conclusion
 
-For a daily driver that you mostly use on one or two machines, a standard install is usually the better choice. Live with persistence makes more sense if you value being able to reset it and boot it anywhere, and you're happy to rebuild it now and then, which VivienneOS's installer makes easy.
+VivienneOS is a good fit if you want a daily driver you can carry between
+PCs, reset without reinstalling and boot in read-only mode when needed.
+The trade-off is that you'll need to manage persistence space and rebuild
+the stick occasionally. If you prefer unrestricted system upgrades or
+straightforward full disk encryption, a standard installation may suit
+you better.
